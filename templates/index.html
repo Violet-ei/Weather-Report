@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>雾霾定位探测系统</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="keywords" content="Weather Report Widget template Responsive, Login form web template,Flat Pricing tables,Flat Drop downs Sign up Web Templates, Flat Web Templates, Login sign up Responsive web template, SmartPhone Compatible responsive web template, free web designs for Nokia, Samsung, LG, SonyEricsson, Motorola web design" />
+<script type="application/x-javascript"> addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false); function hideURLbar(){ window.scrollTo(0,1); } </script>
+
+<link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet" type="text/css" media="all" />
+<link href="{{ url_for('static', filename='css/owl.carousel.css') }}" rel="stylesheet" type="text/css" media="all">
+
+<script src="{{ url_for('static', filename='js/jquery-2.2.3.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/owl.carousel.js') }}"></script>
+<script src="{{ url_for('static', filename='js/echart.js') }}"></script>
+<script src="{{ url_for('static', filename='js/skycons.js') }}"></script>
+
+<link href='//fonts.googleapis.com/css?family=Open+Sans:400,300,600,700,800' rel='stylesheet' type='text/css'>
+
+<script>
+    $(document).ready(function() {
+        $("#owl-demo").owlCarousel({
+            autoPlay: 3000,
+            items: 3,
+            itemsDesktop: [768, 3],
+            itemsDesktopSmall: [414, 4]
+        });
+    });
+</script>
+</head>
+
+<body>
+    <div class="main-agileits">
+        <h1><b>雾霾定位探测系统</b></h1>
+
+        <div class="main-wthree-row">
+            <div class="agileinfo-text">
+                <div class="date">
+                    <script type="text/javascript">
+                        var mydate = new Date();
+                        var year = mydate.getYear();
+                        if (year < 1000) {
+                            year += 1900;
+                        }
+                        var day = mydate.getDay();
+                        var month = mydate.getMonth();
+                        var daym = mydate.getDate();
+                        if (daym < 10) {
+                            daym = "0" + daym;
+                        }
+                        var dayarray = new Array("Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday");
+                        var montharray = new Array("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December");
+                        document.write("" + dayarray[day] + " <br> " + daym + "  " + montharray[month] + "  " + year + "");
+                    </script>
+                </div>
+
+                <h2 class="temp">&nbsp;</h2>
+                <h4 class="location"></h4>
+                <h6 class="weather"></h6>
+                <h6 class="temp-range"></h6>
+
+                <select id="citySelect" style="margin-top:20px;padding:6px 12px;border-radius:6px;border:none;outline:none;">
+                    <option value="auto">自动定位</option>
+                    <option value="114.169,22.319|香港">香港</option>
+                    <option value="108.940,34.342|西安">西安</option>
+                    <option value="116.407,39.904|北京">北京</option>
+                    <option value="121.473,31.230|上海">上海</option>
+                    <option value="113.264,23.129|广州">广州</option>
+                    <option value="114.057,22.543|深圳">深圳</option>
+                    <option value="104.066,30.572|成都">成都</option>
+                    <option value="114.305,30.593|武汉">武汉</option>
+                    <option value="118.796,32.060|南京">南京</option>
+                    <option value="120.155,30.274|杭州">杭州</option>
+                    <option value="117.200,39.084|天津">天津</option>
+                    <option value="106.551,29.563|重庆">重庆</option>
+                    <option value="126.642,45.756|哈尔滨">哈尔滨</option>
+                    <option value="123.431,41.805|沈阳">沈阳</option>
+                    <option value="117.120,36.651|济南">济南</option>
+                    <option value="112.549,37.870|太原">太原</option>
+                    <option value="113.625,34.747|郑州">郑州</option>
+                    <option value="112.938,28.228|长沙">长沙</option>
+                    <option value="115.858,28.683|南昌">南昌</option>
+                    <option value="119.296,26.074|福州">福州</option>
+                    <option value="102.832,24.880|昆明">昆明</option>
+                    <option value="106.630,26.647|贵阳">贵阳</option>
+                    <option value="108.366,22.817|南宁">南宁</option>
+                    <option value="110.198,20.044|海口">海口</option>
+                    <option value="91.132,29.660|拉萨">拉萨</option>
+                    <option value="103.834,36.061|兰州">兰州</option>
+                    <option value="101.778,36.617|西宁">西宁</option>
+                    <option value="106.230,38.487|银川">银川</option>
+                    <option value="87.617,43.825|乌鲁木齐">乌鲁木齐</option>
+                </select>
+            </div>
+
+            <div class="w3layouts-slider">
+                <div id="owl-demo" class="owl-carousel owl-theme">
+                    <div class="item agile-item">
+                        <h6>空气质量</h6>
+                        <br>
+                        <h6 class="quality"></h6>
+                    </div>
+
+                    <div class="item agile-item">
+                        <h6>质量指数</h6>
+                        <br>
+                        <h6 class="aq"></h6>
+                    </div>
+
+                    <div class="item agile-item">
+                        <h6>PM2.5</h6>
+                        <br>
+                        <h6 class="pm25"></h6>
+                    </div>
+
+                    <div class="item agile-item">
+                        <h6>二氧化硫</h6>
+                        <br>
+                        <h6 class="so2"></h6>
+                    </div>
+
+                    <div class="item agile-item">
+                        <h6>二氧化氮</h6>
+                        <br>
+                        <h6 class="no2"></h6>
+                    </div>
+
+                    <div class="item agile-item">
+                        <h6>一氧化碳</h6>
+                        <br>
+                        <h6 class="co"></h6>
+                    </div>
+
+                    <div class="item agile-item">
+                        <h6>臭氧</h6>
+                        <br>
+                        <h6 class="o3"></h6>
+                    </div>
+                </div>
+
+                <script>
+                    var icons = new Skycons({"color": "#fff"});
+                    var list = [
+                        "clear-night", "clear-day", "partly-cloudy-day",
+                        "partly-cloudy-night", "cloudy", "rain", "sleet",
+                        "snow", "wind", "fog"
+                    ];
+
+                    for (var i = list.length; i--;) {
+                        icons.set(list[i], list[i]);
+                    }
+
+                    icons.play();
+                </script>
+            </div>
+        </div>
+
+        <div id="weather" class="col-lg-7 col-md-12" style="height:400px"></div>
+
+        <div class="get_weather_info">
+            <script>
+                var qweatherKey = "b27e0f8b9678447c91a8edbcded8b055";
+
+                var defaultCity = "西安";
+                var defaultLocation = "108.940,34.342";
+
+                var weatherChart = echarts.init(document.getElementById("weather"));
+
+                var option = {
+                    backgroundColor: "transparent",
+                    color: ["#ffb86c", "#66ccff"],
+
+                    textStyle: {
+                        color: "#f8fafc",
+                        fontFamily: '"Microsoft YaHei", "PingFang SC", Arial, sans-serif'
+                    },
+
+                    title: {
+                        text: "未来一周气温",
+                        subtext: "",
+                        left: "center",
+                        top: 10,
+                        textStyle: {
+                            color: "#ffffff",
+                            fontSize: 20,
+                            fontWeight: 600
+                        }
+                    },
+
+                    tooltip: {
+                        trigger: "axis",
+                        backgroundColor: "rgba(15, 23, 42, 0.92)",
+                        borderColor: "rgba(255, 255, 255, 0.18)",
+                        textStyle: {
+                            color: "#ffffff"
+                        }
+                    },
+
+                    legend: {
+                        data: ["最高气温", "最低气温"],
+                        top: 45,
+                        textStyle: {
+                            color: "#ffffff"
+                        }
+                    },
+
+                    grid: {
+                        left: "8%",
+                        right: "8%",
+                        top: 92,
+                        bottom: 48,
+                        containLabel: true
+                    },
+
+                    xAxis: {
+                        type: "category",
+                        boundaryGap: false,
+                        data: [],
+                        axisLine: {
+                            lineStyle: {
+                                color: "rgba(255, 255, 255, 0.65)"
+                            }
+                        },
+                        axisLabel: {
+                            color: "rgba(255, 255, 255, 0.85)"
+                        }
+                    },
+
+                    yAxis: {
+                        scale: true,
+                        type: "value",
+                        axisLabel: {
+                            color: "rgba(255, 255, 255, 0.85)",
+                            formatter: "{value} °C"
+                        },
+                        axisLine: {
+                            lineStyle: {
+                                color: "rgba(255, 255, 255, 0.65)"
+                            }
+                        },
+                        splitLine: {
+                            lineStyle: {
+                                color: "rgba(255, 255, 255, 0.12)"
+                            }
+                        }
+                    },
+
+                    series: [
+                        {
+                            name: "最高气温",
+                            type: "line",
+                            data: [],
+                            smooth: true,
+                            symbol: "circle",
+                            symbolSize: 8,
+                            lineStyle: {
+                                width: 4
+                            },
+                            itemStyle: {
+                                borderWidth: 2
+                            }
+                        },
+                        {
+                            name: "最低气温",
+                            type: "line",
+                            data: [],
+                            smooth: true,
+                            symbol: "circle",
+                            symbolSize: 8,
+                            lineStyle: {
+                                width: 4
+                            },
+                            itemStyle: {
+                                borderWidth: 2
+                            }
+                        }
+                    ]
+                };
+
+                weatherChart.setOption(option);
+
+                function isEmptyValue(value) {
+                    return value === undefined || value === null || value === "";
+                }
+
+                function showValue(selector, value) {
+                    if (isEmptyValue(value)) {
+                        $(selector).text("暂无数据");
+                    } else {
+                        $(selector).text(value);
+                    }
+                }
+
+                function showValueWithUnit(selector, value, unit) {
+                    if (isEmptyValue(value)) {
+                        $(selector).text("暂无数据");
+                    } else {
+                        $(selector).text(value + " " + unit);
+                    }
+                }
+
+                function setAirUnavailable() {
+                    $(".quality").text("暂无数据");
+                    $(".aq").text("暂无数据");
+                    $(".pm25").text("暂无数据");
+                    $(".so2").text("暂无数据");
+                    $(".no2").text("暂无数据");
+                    $(".co").text("暂无数据");
+                    $(".o3").text("暂无数据");
+                }
+
+                function setWeatherFailText(city, text) {
+                    $(".location").text(city);
+                    $(".temp").text("--");
+                    $(".weather").text(text);
+                }
+
+                function clearChart() {
+                    option.xAxis.data = [];
+                    option.series[0].data = [];
+                    option.series[1].data = [];
+                    weatherChart.setOption(option);
+                }
+
+                function resetLoading(city) {
+                    $(".location").text(city);
+                    $(".temp").text("--");
+                    $(".weather").text("加载中");
+                    $(".temp-range").text("今日温度：加载中");
+                    $(".quality").text("加载中");
+                    $(".aq").text("加载中");
+                    $(".pm25").text("加载中");
+                    $(".so2").text("加载中");
+                    $(".no2").text("加载中");
+                    $(".co").text("加载中");
+                    $(".o3").text("加载中");
+                    clearChart();
+                }
+
+                function loadCityWeather(location, city) {
+                    resetLoading(city);
+
+                    $.get("https://devapi.qweather.com/v7/weather/now?location=" + location + "&key=" + qweatherKey, function(res) {
+                        console.log("实时天气接口返回：", res);
+
+                        if (res && res.code === "200" && res.now) {
+                            showValue(".location", city);
+                            showValue(".temp", res["now"]["temp"] + "°");
+                            showValue(".weather", res["now"]["text"]);
+                        } else {
+                            setWeatherFailText(city, "暂无数据");
+                        }
+                    }, "json").fail(function(xhr) {
+                        console.error("实时天气请求失败：", xhr.status, xhr.responseText);
+                        setWeatherFailText(city, "暂无数据");
+                    });
+
+                    $.get("https://devapi.qweather.com/v7/air/now?location=" + location + "&key=" + qweatherKey, function(res) {
+                        console.log("空气质量接口返回：", res);
+
+                        if (res && res.code === "200" && res.now) {
+                            showValue(".quality", res["now"]["category"]);
+                            showValue(".aq", res["now"]["aqi"]);
+                            showValueWithUnit(".pm25", res["now"]["pm2p5"], "μg/m³");
+                            showValueWithUnit(".so2", res["now"]["so2"], "μg/m³");
+                            showValueWithUnit(".no2", res["now"]["no2"], "μg/m³");
+                            showValueWithUnit(".co", res["now"]["co"], "mg/m³");
+                            showValueWithUnit(".o3", res["now"]["o3"], "μg/m³");
+                        } else {
+                            setAirUnavailable();
+                        }
+                    }, "json").fail(function(xhr) {
+                        console.error("空气质量请求失败：", xhr.status, xhr.responseText);
+                        setAirUnavailable();
+                    });
+
+                    $.get("https://devapi.qweather.com/v7/weather/7d?location=" + location + "&key=" + qweatherKey, function(res) {
+                        console.log("未来一周天气接口返回：", res);
+
+                        if (res && res.code === "200" && res.daily && res.daily.length > 0) {
+                            var today = res.daily[0];
+
+                            $(".temp-range").text(
+                                "今日温度：" + today.tempMin + "°C ~ " + today.tempMax + "°C"
+                            );
+
+                            option.xAxis.data = res.daily.map(function (item) {
+                                return item.fxDate;
+                            });
+
+                            option.series[0].data = res.daily.map(function (item) {
+                                return parseInt(item.tempMax);
+                            });
+
+                            option.series[1].data = res.daily.map(function (item) {
+                                return parseInt(item.tempMin);
+                            });
+
+                            weatherChart.setOption(option);
+                        } else {
+                            $(".temp-range").text("今日温度：暂无数据");
+                            clearChart();
+                        }
+                    }, "json").fail(function(xhr) {
+                        console.error("未来一周天气请求失败：", xhr.status, xhr.responseText);
+                        $(".temp-range").text("今日温度：暂无数据");
+                        clearChart();
+                    });
+                }
+
+                function getCityNameByLocation(location, fallbackCity, callback) {
+                    var url =
+                        "https://geoapi.qweather.com/v2/city/lookup"
+                        + "?location=" + encodeURIComponent(location)
+                        + "&key=" + qweatherKey
+                        + "&lang=zh"
+                        + "&range=cn"
+                        + "&number=1";
+
+                    console.log("城市反查请求地址：", url);
+
+                    $.get(url, function (res) {
+                        console.log("城市反查接口返回：", res);
+
+                        if (res && res.code === "200" && res.location && res.location.length > 0) {
+                            var item = res.location[0];
+
+                            // adm2 通常是地级市，比如“西安”
+                            // name 可能是区县，比如“长安”
+                            // adm1 是省级，比如“陕西省”
+                            var city = item.adm2 || item.name || fallbackCity;
+
+                            callback(city, true);
+                        } else {
+                            console.warn("城市反查失败，错误码：", res ? res.code : "无返回");
+                            callback(fallbackCity, false);
+                        }
+                    }, "json").fail(function (xhr) {
+                        console.error("城市反查请求失败：", xhr.status, xhr.responseText);
+                        callback(fallbackCity, false);
+                    });
+                }
+
+                function loadDefaultCity() {
+                    $("#citySelect").val(defaultLocation + "|" + defaultCity);
+                    loadCityWeather(defaultLocation, defaultCity);
+                }
+
+                function loadIpLocationWeather() {
+                    $.get("http://ip-api.com/json/", function(basic) {
+                        console.log("IP定位接口返回：", basic);
+
+                        if (basic && basic.status === "success" && basic.lon && basic.lat) {
+                            var rawCity = basic["city"] || "当前城市";
+                            var location = basic["lon"] + "," + basic["lat"];
+
+                            getCityNameByLocation(location, "当前位置", function(city, ok) {
+                                if (ok) {
+                                    loadCityWeather(location, "当前位置：" + normalizeCityName(city));
+                                } else {
+                                    loadCityWeather(location, "当前位置");
+                                }
+                            });
+                        } else {
+                            console.warn("IP定位失败，使用默认城市：西安");
+                            loadDefaultCity();
+                        }
+                    }, "json").fail(function(xhr) {
+                        console.error("IP定位请求失败：", xhr.status, xhr.responseText);
+                        console.warn("IP定位失败，使用默认城市：西安");
+                        loadDefaultCity();
+                    });
+                }
+
+                function loadAutoLocationWeather() {
+                    $(".location").text("定位中");
+                    $(".temp").text("--");
+                    $(".weather").text("加载中");
+                    setAirUnavailable();
+                    clearChart();
+
+                    if (navigator.geolocation) {
+                        navigator.geolocation.getCurrentPosition(
+                            function(position) {
+                                var lat = position.coords.latitude;
+                                var lon = position.coords.longitude;
+                                var location = lon + "," + lat;
+
+                                console.log("浏览器定位成功：", position);
+
+                                getCityNameByLocation(location, "当前位置", function(city) {
+                                    var displayCity = city === "当前位置" ? "当前位置" : "当前位置：" + city;
+                                    loadCityWeather(location, displayCity);
+                                });
+                            },
+                            function(error) {
+                                console.warn("浏览器定位失败，尝试使用 IP 定位：", error);
+                                loadIpLocationWeather();
+                            },
+                            {
+                                enableHighAccuracy: true,
+                                timeout: 8000,
+                                maximumAge: 60000
+                            }
+                        );
+                    } else {
+                        console.warn("当前浏览器不支持浏览器定位，尝试使用 IP 定位");
+                        loadIpLocationWeather();
+                    }
+                }
+
+                $("#citySelect").on("change", function() {
+                    var value = $(this).val();
+
+                    if (value === "auto") {
+                        loadAutoLocationWeather();
+                    } else {
+                        var arr = value.split("|");
+                        var location = arr[0];
+                        var city = arr[1];
+                        loadCityWeather(location, city);
+                    }
+                });
+
+                $(document).ready(function() {
+                    loadAutoLocationWeather();
+                });
+
+                window.addEventListener("resize", function() {
+                    weatherChart.resize();
+                });
+            </script>
+        </div>
+    </div>
+
+    
+</body>
+</html>
